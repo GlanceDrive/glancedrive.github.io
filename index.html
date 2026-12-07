@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlanceDrive: Real-Time Vision-Language-Action Models for Autonomous Driving</title>
+  <meta name="description" content="GlanceDrive accelerates driving vision-language-action models: Glance updates read only what changed, a Gaze Policy decides when to read, and One-Pass Decide scores driving decisions in one forward pass. 9.3–10.1× less computation per timestep for Alpamayo 1.5, with driving quality preserved in real-time closed-loop evaluation.">
+  <meta name="author" content="Arash Akbari, Nirav Savaliya, Vikrant Nagpure, Haruya Ishikawa, Yuki Kizumi, Yanzhi Wang, Nakul Agarwal">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Social previews. og:image must be an absolute URL; update it if the site is not at arashakb.github.io/GlanceDrive. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GlanceDrive: Real-Time Vision-Language-Action Models for Autonomous Driving">
+  <meta property="og:description" content="Glance to update, one pass to decide: 9.3–10.1× faster driving VLAs that keep their driving quality when evaluated in real time.">
+  <meta property="og:image" content="https://arashakb.github.io/GlanceDrive/static/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GlanceDrive: Real-Time Vision-Language-Action Models for Autonomous Driving">
+  <meta name="twitter:description" content="Glance to update, one pass to decide: 9.3–10.1× faster driving VLAs that keep their driving quality when evaluated in real time.">
+  <meta name="twitter:image" content="https://arashakb.github.io/GlanceDrive/static/images/og-image.jpg">
+
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@900&family=JetBrains+Mono&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script src="static/js/main.js" defer></script>
+</head>
+<body>
+<main>
+
+  <!-- ============ Title ============ -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="publication-title"><span class="brand">GlanceDrive</span></h1>
+      <p class="publication-subtitle">Glance to Update, One Pass to Decide: Real-Time Vision-Language-Action Models for Autonomous Driving</p>
+      <!-- To link an author, wrap the name in <a href="...">…</a> -->
+      <ul class="authors" aria-label="Authors">
+        <li>Arash Akbari<sup>1,2*</sup></li>
+        <li>Nirav Savaliya<sup>1</sup></li>
+        <li>Vikrant Nagpure<sup>3</sup></li>
+        <li>Haruya Ishikawa<sup>3</sup></li>
+        <li>Yuki Kizumi<sup>3</sup></li>
+        <li>Yanzhi Wang<sup>2</sup></li>
+        <li>Nakul Agarwal<sup>1</sup></li>
+      </ul>
+      <ul class="affiliations" aria-label="Affiliations">
+        <li><img src="static/images/logos/hri.png" alt="" width="24" height="24"><span><sup>1</sup>Honda Research Institute USA</span></li>
+        <li><img src="static/images/logos/northeastern.svg" alt="" width="30" height="24"><span><sup>2</sup>Northeastern University</span></li>
+        <li><img src="static/images/logos/honda.svg" alt="" width="29" height="24"><span><sup>3</sup>Honda Motor Co., Ltd.</span></li>
+      </ul>
+      <p class="footnote"><sup>*</sup>Work done during an internship at Honda Research Institute USA.</p>
+      <div class="links">
+        <a class="btn-pill" href="static/pdf/GlanceDrive.pdf">
+          <svg class="ic-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+          Paper
+        </a>
+        <a class="btn-pill" href="#results">
+          <svg class="ic-results" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>
+          Results
+        </a>
+        <a class="btn-pill" href="#bibtex">
+          <svg class="ic-bib" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6C5 6 3 8 3 10.5V18h7v-7H6.2c.2-1.6 1.3-2.5 2.8-2.5V6H7.5zm10 0C15 6 13 8 13 10.5V18h7v-7h-3.8c.2-1.6 1.3-2.5 2.8-2.5V6h-1.5z"/></svg>
+          BibTeX
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Summary video (hidden until the video is rendered) ============
+  <section class="teaser" id="video" aria-label="Summary video">
+    <div class="container">
+      <div class="video-frame">
+        <video id="v-summary" width="1920" height="1080" muted loop playsinline controls preload="auto" data-autoplay
+               poster="static/posters/summary.jpg" aria-label="GlanceDrive summary video">
+          <source src="static/videos/glancedrive_summary.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="teaser-caption"><strong>GlanceDrive in under two minutes</strong>: why driving VLAs must be fast, how Glance updates, the Gaze Policy and One-Pass Decide work, and what changes when the car has to drive in real time.</p>
+    </div>
+  </section>
+  ============ end summary video ============ -->
+
+  <!-- ============ Key numbers ============ -->
+  <section class="stats" aria-label="Key numbers">
+    <div class="container">
+      <ul class="stat-grid">
+        <li class="stat-card"><span class="stat-value">9.3–10.1×</span><span class="stat-label">Faster than Alpamayo&nbsp;1.5</span><span class="stat-sub">open loop, comparable or lower minADE</span></li>
+        <li class="stat-card"><span class="stat-value">2.0–2.2×</span><span class="stat-label">Faster than FlashDrive</span><span class="stat-sub">16-bit weights, no draft model</span></li>
+        <li class="stat-card"><span class="stat-value">4.5×</span><span class="stat-label">Faster in closed loop</span><span class="stat-sub">per AlpaSim step, comparable driving</span></li>
+        <li class="stat-card"><span class="stat-value">&gt;2×</span><span class="stat-label">Farther per at-fault incident</span><span class="stat-sub">in real time, vs. every baseline</span></li>
+        <li class="stat-card"><span class="stat-value">7.8×</span><span class="stat-label">Faster on Jetson Thor</span><span class="stat-sub">399&nbsp;ms per timestep</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Abstract ============ -->
+  <section class="section is-alt abstract" id="abstract">
+    <div class="container">
+      <h2 class="section-title">Abstract</h2>
+      <p>Vision-language-action (VLA) models are emerging as a promising paradigm for autonomous driving, but their latency poses substantial challenges for real-time deployment. Two operations account for much of this cost: processing multi-camera visual histories and generating reasoning token by token. To overcome these limitations, we propose <strong>GlanceDrive</strong>, an acceleration framework for driving VLAs with three parts. First, <strong>Glance</strong> uses a small encoder to summarize changes since the last Look as compact delta tokens, which the VLA reads through gated attention alongside the Look's cached context. Second, a <strong>Gaze Policy</strong> dynamically selects Look (read all camera frames), Glance (read compact visual updates), or Hold (follow the current plan). Third, <strong>One-Pass Decide</strong> scores candidate decision phrases in a single forward pass and plans from the selected phrase's cached representation. We also introduce a <strong>real-time AlpaSim protocol</strong> that advances the vehicle on its previous plan during measured inference delays, revealing consequences hidden by standard evaluation that pauses for predictions. Across PhysicalAI-AV and nuReasoning, open-loop speedups in average computation per timestep reach 9.3–10.1× for Alpamayo&nbsp;1.5, 2.0–2.2× for FlashDrive and 6.1–8.6× for Qwen-Drive-1.0, respectively, with comparable or lower minADE and improved nuReasoning planning scores. On standard (offline) closed-loop AlpaSim, GlanceDrive maintains comparable driving quality at 4.5× lower simulation-step latency; real-time evaluation preserves its standard-evaluation driving quality as slower baselines deteriorate.</p>
+    </div>
+  </section>
+
+  <!-- ============ Introduction ============ -->
+  <section class="section" id="introduction">
+    <div class="container">
+      <h2 class="section-title">Introduction</h2>
+      <p class="section-lead">Driving VLAs interpret complex, long-tail scenes and state a driving decision before they plan a trajectory. The same two abilities make them slow, and the standard way of evaluating them hides the cost.</p>
+      <div class="section-body split">
+        <figure class="figure">
+          <div class="figure-card">
+            <img src="static/images/motivation.webp" width="1800" height="1824" loading="lazy"
+                 alt="Three panels. (a) A car on a curved road takes a Look, a Hold, a Glance and a Look at successive timesteps; a Glance encoder turns the last Look's frame and the current frame into a few delta tokens. (b) Offline, the simulation pauses during inference: Alpamayo runs one full read per frame, while GlanceDrive runs a Look, a Hold, a Glance and another Look in less wall time. (c) In real time, images arrive every 100 ms; during its long full reads Alpamayo misses most incoming images, while GlanceDrive misses fewer and updates the plan more often.">
+          </div>
+          <figcaption><strong>Offline evaluation hides latency.</strong> (a) The Gaze Policy selects full scene processing (Look), compact updates (Glance) or plan reuse (Hold). (b) Offline evaluation pauses the simulator during inference. (c) In real time, Alpamayo&nbsp;1.5 reuses plans during inference and misses frames; GlanceDrive updates more often.</figcaption>
+        </figure>
+        <ul class="facts">
+          <li><span class="tag">Reading is expensive</span>At every timestep, a driving VLA reads several cameras with their recent frames. In Alpamayo&nbsp;1.5, four cameras with four frames each make up <strong>2,880 of its 3,086</strong> input tokens.</li>
+          <li><span class="tag">Reasoning is sequential</span>It writes its reasoning one token at a time, and the plan can only start once the reasoning is finished.</li>
+          <li><span class="tag">The world does not wait</span>One inference takes <strong>701&nbsp;ms</strong> on an RTX PRO 6000 while camera frames arrive every 100&nbsp;ms, so a plan that fits the scene when computation begins may be outdated once it is ready.</li>
+          <li><span class="tag">Offline evaluation hides it</span>Standard closed-loop evaluation pauses the simulator for every plan. Our <strong>real-time protocol</strong> charges each inference its measured time, while the car keeps following its previous plan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Method ============ -->
+  <section class="section is-alt" id="method">
+    <div class="container">
+      <h2 class="section-title">Method</h2>
+      <p class="section-lead">GlanceDrive sets how much a driving VLA reads, when it reads, and how it reaches the decision it plans from. The VLA's own weights stay frozen.</p>
+      <div class="section-body">
+        <figure class="figure">
+          <div class="figure-card">
+            <img src="static/images/overview.webp" width="2800" height="1434" loading="lazy"
+                 alt="Architecture overview. The Gaze Policy's drift and hold networks choose Look, Glance or Hold. A Look sends all camera frames through the frozen vision encoder and language model, and One-Pass Decide scores a tree of decision phrases before the frozen action expert plans the trajectory. A Glance sends only the newest frames through the trained Glance encoder, whose delta tokens are read through gated attention with LoRA adapters. A Hold keeps using the last action chunk. Panel A shows gated attention and LoRA; panel B contrasts token-by-token decoding with scoring all candidates in one pass.">
+          </div>
+          <figcaption><strong>Overview.</strong> Before every timestep, the Gaze Policy chooses a Look (encode all frames and decide with One-Pass Decide), a Glance (encode only the newest frames into a few delta tokens) or a Hold (keep using the last action chunk).</figcaption>
+        </figure>
+
+        <div class="feature-grid">
+          <article class="feature-card is-glance">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
+            <h3>Glance update</h3>
+            <p>Between full reads (<span class="mode look">Looks</span>), a small Glance encoder turns the newest frames into 16 delta tokens per camera. The VLA reads them through gated attention next to the Look's KV cache, and the Glance model learns by self-distillation, with no labels.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Gaze Policy</h3>
+            <p>Before every timestep, two tiny networks on the CPU choose a <span class="mode look">Look</span>, a <span class="mode glance">Glance</span> or a <span class="mode hold">Hold</span>, which runs no model at all. A new Look comes once the predicted drift since the last one exceeds a budget.</p>
+          </article>
+          <article class="feature-card is-opd">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><path d="M7.2 12H11l6-7M11 12h8M11 12l6 7"/></svg></div>
+            <h3>One-Pass Decide</h3>
+            <p>Instead of writing its reasoning token by token, the VLA scores all candidate decision phrases in one forward pass over a prefix tree, and the action expert plans from the best one's KV cache, with no draft model.</p>
+          </article>
+        </div>
+
+        <ul class="data-strip" aria-label="Key facts">
+          <li class="data-pill">64 delta tokens instead of 2,880</li>
+          <li class="data-pill is-glance">77&nbsp;M-parameter Glance encoder</li>
+          <li class="data-pill">82 decision phrases, one pass</li>
+          <li class="data-pill is-glance">Holds at 34% of timesteps</li>
+          <li class="data-pill">Frozen 16-bit VLA</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Closed loop ============ -->
+  <section class="section" id="results">
+    <div class="container">
+      <h2 class="section-title">Closed-Loop Driving in AlpaSim</h2>
+      <p class="section-lead">All 913 public scenes, in two protocols. Offline, the simulator waits for every plan, and GlanceDrive keeps comparable driving quality at <strong>4.5× lower</strong> simulation-step latency. In real time, each plan reaches the car only after its measured inference time, and GlanceDrive keeps that quality while slower baselines deteriorate.</p>
+
+      <div class="table-card">
+        <div class="table-wrap">
+              <table class="results">
+                <thead>
+                  <tr class="group"><th rowspan="2">Method</th><th colspan="2">Collision ↓</th><th rowspan="2">Off-road ↓</th><th rowspan="2">Plan dev. ↓</th><th colspan="2">AlpaSim score (km) ↑</th><th rowspan="2">Latency (ms) ↓</th><th rowspan="2">Speed-up ↑</th></tr>
+                  <tr><th>all</th><th>at fault</th><th>all</th><th>at fault</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Alpamayo 1.5</td><td>0.096</td><td>0.024</td><td>0.095</td><td>0.26</td><td>0.82</td><td>1.31</td><td>1,320<span class="sd">±95</span></td><td>1.00×</td></tr>
+                  <tr><td class="indent">+ FlashDrive</td><td><span class="best">0.080</span></td><td>0.042</td><td><span class="second">0.083</span></td><td>0.20</td><td><span class="best">1.02</span></td><td>1.33</td><td>463<span class="sd">±34</span></td><td>2.85×</td></tr>
+                  <tr><td class="indent">+ FlashDrive (16-bit)</td><td><span class="second">0.095</span></td><td>0.054</td><td><span class="best">0.073</span></td><td>0.20</td><td><span class="second">1.00</span></td><td>1.33</td><td>458<span class="sd">±37</span></td><td>2.88×</td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-static</td><td>0.101</td><td><span class="second">0.020</span></td><td>0.092</td><td><span class="second">0.07</span></td><td>0.86</td><td><span class="second">1.49</span></td><td><span class="second">320</span><span class="sd">±12</span></td><td><span class="second">4.12×</span></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-dynamic</td><td><span class="second">0.095</span></td><td><span class="best">0.019</span></td><td>0.091</td><td><span class="best">0.05</span></td><td>0.89</td><td><span class="best">1.52</span></td><td><span class="best">294</span><span class="sd">±30</span></td><td><span class="best">4.49×</span></td></tr>
+                  <tr class="block-start"><td>Qwen-Drive-1.0</td><td><span class="best">0.400</span></td><td>0.116</td><td>0.175</td><td><span class="best">0.20</span></td><td><span class="best">0.13</span></td><td>0.26</td><td>1,326<span class="sd">±44</span></td><td>1.00×</td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-static</td><td><span class="second">0.412</span></td><td><span class="best">0.100</span></td><td><span class="best">0.152</span></td><td>0.27</td><td><span class="best">0.13</span></td><td><span class="best">0.30</span></td><td><span class="second">365</span><span class="sd">±14</span></td><td><span class="second">3.63×</span></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-dynamic</td><td>0.430</td><td><span class="second">0.107</span></td><td><span class="second">0.156</span></td><td><span class="second">0.25</span></td><td><span class="best">0.13</span></td><td><span class="second">0.29</span></td><td><span class="best">340</span><span class="sd">±34</span></td><td><span class="best">3.90×</span></td></tr>
+                </tbody>
+                <caption><strong>Table 1. Offline closed-loop driving in AlpaSim</strong>: the simulator waits for every plan. Fractions of the 913 drives with a collision, an at-fault collision or an off-road event; AlpaSim score: km driven per incident. Latency per simulation step on one H100, including about 130&nbsp;ms of rendering, control and physics.</caption>
+              </table>
+            </div>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+              <table class="results">
+                <thead>
+                  <tr class="group"><th rowspan="2">Method</th><th colspan="2">Collision ↓</th><th rowspan="2">Off-road ↓</th><th rowspan="2">Plan dev. ↓</th><th colspan="2">AlpaSim score (km) ↑</th></tr>
+                  <tr><th>all</th><th>at fault</th><th>all</th><th>at fault</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Alpamayo 1.5</td><td>0.188<sub class="d worse">+0.080</sub></td><td>0.158<sub class="d worse">+0.131</sub></td><td>0.350<sub class="d worse">+0.265</sub></td><td>0.55<sub class="d worse">+0.29</sub></td><td>0.17<sub class="d worse">−0.64</sub></td><td>0.18<sub class="d worse">−1.22</sub></td></tr>
+                  <tr><td class="indent">+ FlashDrive</td><td>0.103<sub class="d worse">+0.004</sub></td><td>0.066<sub class="d worse">+0.013</sub></td><td>0.165<sub class="d worse">+0.085</sub></td><td>0.39<sub class="d worse">+0.18</sub></td><td>0.54<sub class="d worse">−0.40</sub></td><td>0.63<sub class="d worse">−0.64</sub></td></tr>
+                  <tr><td class="indent">+ FlashDrive (16-bit)</td><td>0.128<sub class="d worse">+0.035</sub></td><td>0.100<sub class="d worse">+0.044</sub></td><td>0.192<sub class="d worse">+0.115</sub></td><td>0.42<sub class="d worse">+0.21</sub></td><td>0.41<sub class="d worse">−0.58</sub></td><td>0.45<sub class="d worse">−0.82</sub></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-static</td><td><span class="second">0.082</span><sub class="d better">−0.021</sub></td><td><span class="second">0.023</span><sub class="d better">−0.001</sub></td><td><span class="best">0.078</span><sub class="d better">−0.013</sub></td><td><span class="second">0.06</span><sub class="d same">0.00</sub></td><td><span class="best">1.06</span><sub class="d better">+0.20</sub></td><td><span class="best">1.68</span><sub class="d better">+0.23</sub></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-dynamic</td><td><span class="best">0.081</span><sub class="d better">−0.013</sub></td><td><span class="best">0.021</span><sub class="d worse">+0.003</sub></td><td><span class="second">0.088</span><sub class="d same">0.000</sub></td><td><span class="best">0.05</span><sub class="d same">0.00</sub></td><td><span class="second">1.00</span><sub class="d better">+0.08</sub></td><td><span class="second">1.55</span><sub class="d worse">−0.04</sub></td></tr>
+                </tbody>
+                <caption><strong>Table 4. Closed-loop driving in AlpaSim in real time</strong>, released Alpamayo&nbsp;1.5 on an RTX PRO 6000, all 913 public scenes. Subscripts: change from driving the same scenes offline on the same GPU; <span style="color:var(--worse)">red</span>: worse in real time, <span style="color:var(--better)">green</span>: better.</caption>
+              </table>
+            </div>
+      </div>
+
+      <div class="viz-card" id="viz-realtime">
+        <div class="viz-head">
+          <div>
+            <p class="viz-title">Offline vs. real time</p>
+            <p class="viz-sub">Released Alpamayo&nbsp;1.5 on an RTX PRO 6000; labels give the real-time value.</p>
+          </div>
+          <ul class="viz-legend">
+            <li><span class="key-dot" style="--k:var(--offline)"></span>Offline</li>
+            <li><span class="key-dot" style="--k:var(--realtime)"></span>Real time</li>
+          </ul>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Metric" id="rt-metrics" style="margin-bottom:14px"></div>
+        <div class="db" id="rt-plot"></div>
+        <details class="viz-table">
+          <summary>Data table</summary>
+          <div class="table-wrap"><table class="results compact" id="rt-table"></table></div>
+        </details>
+      </div>
+
+      <figure class="result-video">
+        <div class="video-frame">
+          <video width="1920" height="1028" muted loop playsinline controls preload="none" data-autoplay
+                 poster="static/posters/alpasim_realtime.jpg" aria-label="Real-time closed-loop driving in AlpaSim">
+            <source src="static/videos/alpasim_realtime.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><strong>Real time</strong>, one H100: the car keeps driving while each model computes. Alpamayo&nbsp;1.5 (≈1.2&nbsp;s per inference) and FlashDrive (≈0.6&nbsp;s) react late, collide at fault and leave the road; both versions of GlanceDrive drive the scene without an at-fault event.</figcaption>
+      </figure>
+
+      <figure class="result-video">
+        <div class="video-frame">
+          <video width="1920" height="1028" muted loop playsinline controls preload="none" data-autoplay
+                 poster="static/posters/alpasim_offline.jpg" aria-label="Offline closed-loop driving in AlpaSim, wall-clock comparison">
+            <source src="static/videos/alpasim_offline.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><strong>Offline</strong>, one H100: the simulator pauses for every plan, so every method completes the same 20&nbsp;s drive, in 255&nbsp;s (Alpamayo&nbsp;1.5), 86&nbsp;s (FlashDrive), and 66&nbsp;s and 64&nbsp;s (GlanceDrive-static and -dynamic) of wall-clock time. Played 7× faster.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Open loop ============ -->
+  <section class="section is-alt" id="open-loop">
+    <div class="container">
+      <h2 class="section-title">Open-Loop Planning</h2>
+      <p class="section-lead">On PhysicalAI-AV, GlanceDrive brings the plan of Alpamayo&nbsp;1.5 closer to the human driver at <strong>9.3× less latency</strong>, and keeps Qwen-Drive-1.0 within 1.5&nbsp;cm at 6.1× less. On the 1,000 long-tail clips of nuReasoning, it raises the planning score of Alpamayo&nbsp;1.5 from 68.55 to <strong>70.72</strong> at up to 10.1× less latency.</p>
+
+      <div class="table-card">
+        <div class="table-wrap">
+              <table class="results">
+                <thead>
+                  <tr><th>Method</th><th>minADE<sub>1</sub> (m) ↓</th><th>minADE<sub>6</sub> (m) ↓</th><th>Latency (ms) ↓</th><th>Speed-up ↑</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Alpamayo 1.5</td><td>1.784<span class="sd">±0.209</span></td><td><span class="best">0.808</span><span class="sd">±0.111</span></td><td>1,284<span class="sd">±113</span></td><td>1.00×</td></tr>
+                  <tr><td class="indent">+ FlashDrive</td><td>1.715<span class="sd">±0.206</span></td><td>0.870<span class="sd">±0.111</span></td><td>271<span class="sd">±54</span></td><td>4.74×</td></tr>
+                  <tr><td class="indent">+ FlashDrive (16-bit)</td><td>1.700<span class="sd">±0.196</span></td><td>0.860<span class="sd">±0.107</span></td><td>253<span class="sd">±39</span></td><td>5.07×</td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-static</td><td><span class="best">1.452</span><span class="sd">±0.214</span></td><td><span class="second">0.836</span><span class="sd">±0.115</span></td><td><span class="second">166</span><span class="sd">±4</span></td><td><span class="second">7.74×</span></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-dynamic</td><td><span class="second">1.458</span><span class="sd">±0.217</span></td><td>0.848<span class="sd">±0.111</span></td><td><span class="best">137</span><span class="sd">±27</span></td><td><span class="best">9.34×</span></td></tr>
+                  <tr class="block-start"><td>Qwen-Drive-1.0</td><td><span class="best">1.145</span><span class="sd">±0.114</span></td><td><span class="best">1.054</span><span class="sd">±0.109</span></td><td>1,414<span class="sd">±84</span></td><td>1.00×</td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-static</td><td><span class="second">1.151</span><span class="sd">±0.113</span></td><td><span class="second">1.072</span><span class="sd">±0.110</span></td><td><span class="second">254</span><span class="sd">±1</span></td><td><span class="second">5.58×</span></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-dynamic</td><td>1.160<span class="sd">±0.109</span></td><td>1.080<span class="sd">±0.105</span></td><td><span class="best">233</span><span class="sd">±45</span></td><td><span class="best">6.06×</span></td></tr>
+                </tbody>
+                <caption><strong>Table 2. Open-loop planning on PhysicalAI-AV</strong> with the released models: mean ± SD over three draws of 100 validation clips streamed at 10&nbsp;Hz for 12&nbsp;s. Latency per timestep on one H100. minADE is computed over each model's whole plan (6.4&nbsp;s for Alpamayo&nbsp;1.5, 5&nbsp;s for Qwen-Drive-1.0), so values compare only within one model.</caption>
+              </table>
+            </div>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+              <table class="results">
+                <thead>
+                  <tr class="group"><th rowspan="2">Method</th><th colspan="8">Planning performance</th><th colspan="2">Efficiency</th></tr>
+                  <tr><th>NC ↑</th><th>DA ↑</th><th>EP ↑</th><th>CF ↑</th><th>HL ↑</th><th>NPS ↑</th><th>ADE (m) ↓</th><th>FDE (m) ↓</th><th>Latency (ms) ↓</th><th>Speed-up ↑</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Alpamayo 1.5</td><td>90.39</td><td>93.62</td><td>91.89</td><td>99.73</td><td>65.30</td><td>68.55</td><td>1.50</td><td>4.15</td><td>1,615</td><td>1.00×</td></tr>
+                  <tr><td class="indent">+ FlashDrive</td><td>88.88</td><td><span class="second">93.67</span></td><td><span class="best">92.22</span></td><td><span class="second">99.87</span></td><td>63.18</td><td>66.52</td><td>1.53</td><td>4.30</td><td>350</td><td>4.62×</td></tr>
+                  <tr><td class="indent">+ FlashDrive (16-bit)</td><td>88.53</td><td>93.63</td><td><span class="second">92.21</span></td><td>99.83</td><td>63.46</td><td>66.50</td><td>1.54</td><td>4.29</td><td>357</td><td>4.52×</td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-static</td><td><span class="second">90.79</span></td><td><span class="best">93.75</span></td><td>91.68</td><td><span class="best">99.98</span></td><td><span class="best">70.05</span></td><td><span class="best">70.72</span></td><td><span class="best">1.32</span></td><td><span class="best">3.68</span></td><td><span class="second">193</span></td><td><span class="second">8.36×</span></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-dynamic</td><td><span class="best">90.86</span></td><td><span class="best">93.75</span></td><td>91.45</td><td><span class="best">99.98</span></td><td><span class="second">69.98</span></td><td><span class="second">70.68</span></td><td><span class="second">1.33</span></td><td><span class="second">3.71</span></td><td><span class="best">160</span></td><td><span class="best">10.10×</span></td></tr>
+                  <tr class="block-start"><td>Qwen-Drive-1.0</td><td>85.60</td><td>91.70</td><td><span class="best">94.11</span></td><td><span class="second">99.50</span></td><td><span class="best">63.83</span></td><td>63.68</td><td><span class="best">1.39</span></td><td><span class="best">4.22</span></td><td>1,885</td><td>1.00×</td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-static</td><td><span class="best">85.75</span></td><td><span class="best">93.38</span></td><td><span class="second">92.91</span></td><td><span class="best">99.67</span></td><td><span class="second">63.42</span></td><td><span class="best">64.67</span></td><td><span class="second">1.42</span></td><td><span class="second">4.37</span></td><td><span class="second">260</span></td><td><span class="second">7.26×</span></td></tr>
+                  <tr class="ours"><td class="indent">+ GlanceDrive-dynamic</td><td><span class="second">85.72</span></td><td><span class="second">93.33</span></td><td>92.83</td><td>99.48</td><td>63.17</td><td><span class="second">64.47</span></td><td>1.43</td><td>4.39</td><td><span class="best">218</span></td><td><span class="best">8.63×</span></td></tr>
+                </tbody>
+                <caption><strong>Table 3. Open-loop planning on nuReasoning</strong> with the fine-tuned models, 1,000 long-tail validation clips. NPS = NC × DA × (0.3 EP + 0.2 CF + 0.5 HL): no at-fault collision (NC), drivable area (DA), progress (EP), comfort (CF) and closeness to the human's position after 5&nbsp;s (HL). Latency per timestep on one H100.</caption>
+              </table>
+            </div>
+      </div>
+
+      <figure class="result-video">
+        <div class="video-frame">
+          <video width="1920" height="1080" muted loop playsinline controls preload="none" data-autoplay
+                 poster="static/posters/nureasoning_red_light.jpg" aria-label="nuReasoning open-loop comparison: a red light turns green">
+            <source src="static/videos/nureasoning_red_light.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><strong>Long tail</strong> (nuReasoning): a red light turns green. GlanceDrive-dynamic Holds (no model run), Looks and decides to go (398&nbsp;ms), then Glances as it moves on (130&nbsp;ms), following the human driver's path like Alpamayo&nbsp;1.5 does at 1,615&nbsp;ms per timestep. Played at 0.5× speed.</figcaption>
+      </figure>
+
+      <figure class="result-video">
+        <div class="video-frame">
+          <video width="1920" height="1080" muted loop playsinline controls preload="none" data-autoplay
+                 poster="static/posters/gaze_policy_delivery_truck.jpg" aria-label="GlanceDrive-dynamic step by step at a red light beside a delivery truck">
+            <source src="static/videos/gaze_policy_delivery_truck.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><strong>The Gaze Policy, step by step</strong>, at a red light beside a delivery truck: GlanceDrive-dynamic Holds while nothing changes, takes a check-up Look when the light turns green and keeps waiting like the human driver, Glances as the scene starts to change, and Looks again to decide to go. Played at 0.5× speed.</figcaption>
+      </figure>
+
+      <figure class="figure" style="margin-top:28px">
+        <div class="figure-card">
+          <img src="static/images/qualitative_nureasoning.webp" width="2100" height="1316" loading="lazy"
+               alt="Three nuReasoning scenes in rows, three methods in columns: Alpamayo 1.5 at 1,615 ms per timestep, FlashDrive at 350 ms and GlanceDrive-dynamic at 160 ms. Errors to the human path: a construction flagger stops the traffic, 8.7, 5.2 and 2.3 m; a pedestrian walks in the car's lane behind a truck, 3.2, 2.1 and 0.5 m; a work zone where the lane shifts to the right, 7.3, 5.9 and 2.4 m.">
+        </div>
+        <figcaption><strong>Long-tail scenes on nuReasoning</strong>, with each method's plan for the next 5&nbsp;s and its error to the human driver's path. We chose scenes in which GlanceDrive plans closest to the human; the table above gives the averages over all 1,000 clips.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ GPUs ============ -->
+  <section class="section" id="gpus">
+    <div class="container">
+      <h2 class="section-title">Latency Across GPUs</h2>
+      <p class="section-lead">GlanceDrive-dynamic needs <strong>91, 155 and 399&nbsp;ms</strong> per timestep on an RTX PRO 6000, an RTX 4090 and the embedded Jetson Thor, 6.8–7.8× less than the original model. It keeps the 16-bit weights and still fits on the 24&nbsp;GB RTX 4090, where FlashDrive without its quantization runs out of memory.</p>
+      <figure class="figure section-body" style="max-width:620px;margin-left:auto;margin-right:auto">
+        <div class="figure-card">
+          <img src="static/images/latency_devices.svg" width="231" height="128" loading="lazy" style="width:100%"
+               alt="Bar chart of latency per timestep on three GPUs. RTX 4090: Alpamayo 1.5 1,056 ms, FlashDrive 219 ms, FlashDrive 16-bit out of memory, GlanceDrive-static 187 ms, GlanceDrive-dynamic 155 ms. Jetson Thor: 3,098, 822, 813, 499 and 399 ms. RTX PRO 6000: 701, 167, 203, 110 and 91 ms.">
+        </div>
+        <figcaption>Latency in ms per timestep; above each bar, the speed-up over Alpamayo&nbsp;1.5 on the same GPU. OOM: out of memory.</figcaption>
+        <details class="viz-table" style="text-align:left">
+          <summary>Data table</summary>
+          <div class="table-wrap">
+                <table class="results compact">
+                  <thead><tr><th>Method</th><th>RTX 4090</th><th>Jetson Thor</th><th>RTX PRO 6000</th></tr></thead>
+                  <tbody>
+                    <tr><td>Alpamayo 1.5</td><td>1,056<span class="sd">±77</span></td><td>3,098<span class="sd">±265</span></td><td>701<span class="sd">±58</span></td></tr>
+                    <tr><td>FlashDrive</td><td>219<span class="sd">±37</span> (4.82×)</td><td>822<span class="sd">±112</span> (3.77×)</td><td>167<span class="sd">±30</span> (4.19×)</td></tr>
+                    <tr><td>FlashDrive (16-bit)</td><td>OOM</td><td>813<span class="sd">±183</span> (3.81×)</td><td>203<span class="sd">±46</span> (3.46×)</td></tr>
+                    <tr class="ours"><td>GlanceDrive-static</td><td>187<span class="sd">±4</span> (<span class="best">5.66×</span>)</td><td>499<span class="sd">±18</span> (<span class="best">6.20×</span>)</td><td>110<span class="sd">±3</span> (<span class="best">6.40×</span>)</td></tr>
+                    <tr class="ours"><td>GlanceDrive-dynamic</td><td>155<span class="sd">±30</span> (<span class="best">6.83×</span>)</td><td>399<span class="sd">±89</span> (<span class="best">7.77×</span>)</td><td>91<span class="sd">±18</span> (<span class="best">7.70×</span>)</td></tr>
+                  </tbody>
+                  <caption>ms per timestep, mean ± SD across clips; speed-up over the original model on the same GPU in parentheses (Table S9).</caption>
+                </table>
+          </div>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Ablations ============ -->
+  <section class="section is-alt" id="ablations">
+    <div class="container">
+      <h2 class="section-title">Ablations</h2>
+      <p class="section-lead">Adding the parts one at a time on PhysicalAI-AV: One-Pass Decide cuts the latency to 343&nbsp;ms, Glance updates halve it again, and the Gaze Policy saves another 29&nbsp;ms at almost no cost in accuracy.</p>
+      <div class="section-body">
+      <div class="table-card">
+        <div class="table-wrap">
+              <table class="results">
+                <thead>
+                  <tr><th>Method</th><th>minADE<sub>1</sub> (m) ↓</th><th>minADE<sub>6</sub> (m) ↓</th><th>Latency (ms) ↓</th><th>Speed-up ↑</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Alpamayo 1.5</td><td>1.784<span class="sd">±0.209</span></td><td>0.808<span class="sd">±0.111</span></td><td>1,284<span class="sd">±113</span></td><td>1.00×</td></tr>
+                  <tr><td class="indent">+ FlashDrive</td><td>1.715<span class="sd">±0.206</span></td><td>0.870<span class="sd">±0.111</span></td><td>271<span class="sd">±54</span></td><td>4.74×</td></tr>
+                  <tr><td class="indent">+ FlashDrive (16-bit)</td><td>1.700<span class="sd">±0.196</span></td><td>0.860<span class="sd">±0.107</span></td><td>253<span class="sd">±39</span></td><td>5.07×</td></tr>
+                  <tr><td class="indent">+ Inference optimizations</td><td>1.767<span class="sd">±0.212</span></td><td>0.807<span class="sd">±0.108</span></td><td>590<span class="sd">±49</span></td><td>2.18×</td></tr>
+                  <tr><td class="indent" style="padding-left:40px">+ Step caching</td><td>1.621<span class="sd">±0.209</span></td><td>0.850<span class="sd">±0.117</span></td><td>539<span class="sd">±50</span></td><td>2.38×</td></tr>
+                  <tr><td class="indent" style="padding-left:54px">+ Noise-free planner</td><td>1.444<span class="sd">±0.206</span></td><td>0.850<span class="sd">±0.117</span></td><td>539<span class="sd">±50</span></td><td>2.38×</td></tr>
+                  <tr class="ours"><td class="indent" style="padding-left:68px">+ One-Pass Decide</td><td>1.405<span class="sd">±0.204</span></td><td>0.837<span class="sd">±0.110</span></td><td>343<span class="sd">±15</span></td><td>3.74×</td></tr>
+                  <tr class="ours"><td class="indent" style="padding-left:82px">+ Glance update (static)</td><td>1.452<span class="sd">±0.214</span></td><td>0.836<span class="sd">±0.115</span></td><td>166<span class="sd">±4</span></td><td>7.74×</td></tr>
+                  <tr class="ours"><td class="indent" style="padding-left:96px">+ Gaze Policy (dynamic)</td><td>1.458<span class="sd">±0.217</span></td><td>0.848<span class="sd">±0.111</span></td><td>137<span class="sd">±27</span></td><td>9.34×</td></tr>
+                </tbody>
+                <caption><strong>Table 5. GlanceDrive ablation</strong> on PhysicalAI-AV, released Alpamayo&nbsp;1.5. Each indented row adds one step to the row above it.</caption>
+              </table>
+            </div>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+              <table class="results">
+                <thead>
+                  <tr><th>Reading modes allowed</th><th>minADE<sub>1</sub> (m) ↓</th><th>minADE<sub>6</sub> (m) ↓</th><th>Latency (ms) ↓</th><th>Speed-up ↑</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Look</td><td><span class="best">1.405</span><span class="sd">±0.204</span></td><td><span class="best">0.837</span><span class="sd">±0.110</span></td><td>343<span class="sd">±15</span></td><td>3.74×</td></tr>
+                  <tr><td>Look + Glance</td><td><span class="second">1.458</span><span class="sd">±0.211</span></td><td><span class="second">0.840</span><span class="sd">±0.115</span></td><td>161<span class="sd">±10</span></td><td>7.98×</td></tr>
+                  <tr><td>Look + Hold</td><td>1.514<span class="sd">±0.220</span></td><td>0.901<span class="sd">±0.117</span></td><td><span class="best">101</span><span class="sd">±7</span></td><td><span class="best">12.66×</span></td></tr>
+                  <tr class="ours"><td>Look + Glance + Hold</td><td><span class="second">1.458</span><span class="sd">±0.217</span></td><td>0.848<span class="sd">±0.111</span></td><td><span class="second">137</span><span class="sd">±27</span></td><td><span class="second">9.34×</span></td></tr>
+                </tbody>
+                <caption><strong>Table 6. Gaze Policy ablation</strong> on PhysicalAI-AV, released Alpamayo&nbsp;1.5: the reading modes the policy may choose, each with its setting chosen on the training windows by the same rule, all with One-Pass Decide and the noise-free planner.</caption>
+              </table>
+            </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BibTeX ============ -->
+  <section class="section" id="bibtex">
+    <div class="container">
+      <h2 class="section-title">BibTeX</h2>
+      <div class="bibtex-wrap">
+        <button class="copy-btn" type="button" data-copy="#bibtex-text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          <span>Copy</span>
+        </button>
+<pre id="bibtex-text"><code>@misc{akbari2026glancedrive,
+  title  = {Glance to Update, One Pass to Decide: Real-Time
+            Vision-Language-Action Models for Autonomous Driving},
+  author = {Akbari, Arash and Savaliya, Nirav and Nagpure, Vikrant and
+            Ishikawa, Haruya and Kizumi, Yuki and Wang, Yanzhi and
+            Agarwal, Nakul},
+  year   = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">Page layout inspired by <a href="https://nerfies.github.io">Nerfies</a>.</div>
+</footer>
+</body>
+</html>
