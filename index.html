@@ -79,7 +79,7 @@
           <source src="static/videos/glancedrive_summary.mp4" type="video/mp4">
         </video>
       </div>
-      <p class="teaser-caption"><strong>GlanceDrive in under two minutes</strong>: why driving VLAs must be fast, how Glance updates, the Gaze Policy and One-Pass Decide work, and what changes when the car has to drive in real time.</p>
+      <p class="teaser-caption"><strong>GlanceDrive in about two minutes</strong>: why driving VLAs must be fast, how Glance updates, the Gaze Policy and One-Pass Decide work, the speed-up on every benchmark and GPU, and what changes when the car has to drive in real time.</p>
     </div>
   </section>
 
@@ -121,7 +121,7 @@
           <li><span class="tag">Reading is expensive</span>At every timestep, a driving VLA reads several cameras with their recent frames. In Alpamayo&nbsp;1.5, four cameras with four frames each make up <strong>2,880 of its 3,086</strong> input tokens.</li>
           <li><span class="tag">Reasoning is sequential</span>It writes its reasoning one token at a time, and the plan can only start once the reasoning is finished.</li>
           <li><span class="tag">The world does not wait</span>One inference takes <strong>701&nbsp;ms</strong> on an RTX PRO 6000 while camera frames arrive every 100&nbsp;ms, so a plan that fits the scene when computation begins may be outdated once it is ready.</li>
-          <li><span class="tag">Offline evaluation hides it</span>Standard closed-loop evaluation pauses the simulator for every plan. Our <strong>real-time protocol</strong> charges each inference its measured time, while the car keeps following its previous plan.</li>
+          <li><span class="tag">Offline evaluation hides it</span>Standard closed-loop evaluation pauses the simulator for every plan. Evaluating in <strong>real time</strong> charges each inference its measured time, while the car keeps following its previous plan.</li>
         </ul>
       </div>
     </div>
