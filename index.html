@@ -366,55 +366,8 @@
     </div>
   </section>
 
-  <!-- ============ Ablations ============ -->
-  <section class="section is-alt" id="ablations">
-    <div class="container">
-      <h2 class="section-title">Ablations</h2>
-      <p class="section-lead">Adding the parts one at a time on PhysicalAI-AV: One-Pass Decide cuts the latency to 343&nbsp;ms, Glance updates halve it again, and the Gaze Policy saves another 29&nbsp;ms at almost no cost in accuracy.</p>
-      <div class="section-body">
-      <div class="table-card">
-        <div class="table-wrap">
-              <table class="results">
-                <thead>
-                  <tr><th>Method</th><th>minADE<sub>1</sub> (m) ↓</th><th>minADE<sub>6</sub> (m) ↓</th><th>Latency (ms) ↓</th><th>Speed-up ↑</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Alpamayo 1.5</td><td>1.784<span class="sd">±0.209</span></td><td>0.808<span class="sd">±0.111</span></td><td>1,284<span class="sd">±113</span></td><td>1.00×</td></tr>
-                  <tr><td class="indent">+ FlashDrive</td><td>1.715<span class="sd">±0.206</span></td><td>0.870<span class="sd">±0.111</span></td><td>271<span class="sd">±54</span></td><td>4.74×</td></tr>
-                  <tr><td class="indent">+ FlashDrive (16-bit)</td><td>1.700<span class="sd">±0.196</span></td><td>0.860<span class="sd">±0.107</span></td><td>253<span class="sd">±39</span></td><td>5.07×</td></tr>
-                  <tr><td class="indent">+ Inference optimizations</td><td>1.767<span class="sd">±0.212</span></td><td>0.807<span class="sd">±0.108</span></td><td>590<span class="sd">±49</span></td><td>2.18×</td></tr>
-                  <tr><td class="indent" style="padding-left:40px">+ Step caching</td><td>1.621<span class="sd">±0.209</span></td><td>0.850<span class="sd">±0.117</span></td><td>539<span class="sd">±50</span></td><td>2.38×</td></tr>
-                  <tr><td class="indent" style="padding-left:54px">+ Noise-free planner</td><td>1.444<span class="sd">±0.206</span></td><td>0.850<span class="sd">±0.117</span></td><td>539<span class="sd">±50</span></td><td>2.38×</td></tr>
-                  <tr class="ours"><td class="indent" style="padding-left:68px">+ One-Pass Decide</td><td>1.405<span class="sd">±0.204</span></td><td>0.837<span class="sd">±0.110</span></td><td>343<span class="sd">±15</span></td><td>3.74×</td></tr>
-                  <tr class="ours"><td class="indent" style="padding-left:82px">+ Glance update (static)</td><td>1.452<span class="sd">±0.214</span></td><td>0.836<span class="sd">±0.115</span></td><td>166<span class="sd">±4</span></td><td>7.74×</td></tr>
-                  <tr class="ours"><td class="indent" style="padding-left:96px">+ Gaze Policy (dynamic)</td><td>1.458<span class="sd">±0.217</span></td><td>0.848<span class="sd">±0.111</span></td><td>137<span class="sd">±27</span></td><td>9.34×</td></tr>
-                </tbody>
-                <caption><strong>Table 5. GlanceDrive ablation</strong> on PhysicalAI-AV, released Alpamayo&nbsp;1.5. Each indented row adds one step to the row above it.</caption>
-              </table>
-            </div>
-      </div>
-      <div class="table-card">
-        <div class="table-wrap">
-              <table class="results">
-                <thead>
-                  <tr><th>Reading modes allowed</th><th>minADE<sub>1</sub> (m) ↓</th><th>minADE<sub>6</sub> (m) ↓</th><th>Latency (ms) ↓</th><th>Speed-up ↑</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Look</td><td><span class="best">1.405</span><span class="sd">±0.204</span></td><td><span class="best">0.837</span><span class="sd">±0.110</span></td><td>343<span class="sd">±15</span></td><td>3.74×</td></tr>
-                  <tr><td>Look + Glance</td><td><span class="second">1.458</span><span class="sd">±0.211</span></td><td><span class="second">0.840</span><span class="sd">±0.115</span></td><td>161<span class="sd">±10</span></td><td>7.98×</td></tr>
-                  <tr><td>Look + Hold</td><td>1.514<span class="sd">±0.220</span></td><td>0.901<span class="sd">±0.117</span></td><td><span class="best">101</span><span class="sd">±7</span></td><td><span class="best">12.66×</span></td></tr>
-                  <tr class="ours"><td>Look + Glance + Hold</td><td><span class="second">1.458</span><span class="sd">±0.217</span></td><td>0.848<span class="sd">±0.111</span></td><td><span class="second">137</span><span class="sd">±27</span></td><td><span class="second">9.34×</span></td></tr>
-                </tbody>
-                <caption><strong>Table 6. Gaze Policy ablation</strong> on PhysicalAI-AV, released Alpamayo&nbsp;1.5: the reading modes the policy may choose, each with its setting chosen on the training windows by the same rule, all with One-Pass Decide and the noise-free planner.</caption>
-              </table>
-            </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ BibTeX ============ -->
-  <section class="section" id="bibtex">
+  <section class="section is-alt" id="bibtex">
     <div class="container">
       <h2 class="section-title">BibTeX</h2>
       <div class="bibtex-wrap">
