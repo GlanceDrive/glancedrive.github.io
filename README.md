@@ -18,10 +18,10 @@ python3 serve.py        # then open http://localhost:8000
 ```
 index.html                 the page
 static/css/style.css       styles
-static/js/main.js          video switcher, charts, result tabs, BibTeX copy (chart data comes from the paper's tables)
-static/images/             figures (WebP / SVG), favicon, social preview image
+static/js/main.js          videos play while on screen, offline-vs-real-time chart (data from the paper's tables), BibTeX copy
+static/images/             figures (WebP / SVG), institution logos, favicon, social preview image
 static/posters/            video poster frames
-static/videos/             the four videos (H.264, web-ready)
+static/videos/             the summary video and the four result videos (H.264, web-ready)
 static/pdf/GlanceDrive.pdf paper with supplementary material
 ```
 

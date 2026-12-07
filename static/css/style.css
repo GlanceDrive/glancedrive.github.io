@@ -77,16 +77,16 @@ strong { font-weight: 650; }
   background:
     radial-gradient(40% 70% at 8% 0%, rgba(47, 111, 208, .16), transparent 70%),
     radial-gradient(36% 65% at 94% 6%, rgba(79, 155, 232, .18), transparent 70%),
-    radial-gradient(30% 50% at 84% 100%, rgba(217, 169, 58, .11), transparent 70%),
-    radial-gradient(30% 50% at 14% 100%, rgba(79, 174, 118, .10), transparent 70%),
+    radial-gradient(28% 32% at 86% 64%, rgba(217, 169, 58, .10), transparent 70%),
+    radial-gradient(28% 32% at 14% 66%, rgba(79, 174, 118, .09), transparent 70%),
     linear-gradient(180deg, #f3f7fe 0%, #f8faff 55%, #ffffff 100%);
 }
 .hero::before {
   content: ""; position: absolute; left: 50%; bottom: 0; width: 1600px; height: 100%; transform: translateX(-50%);
   pointer-events: none;
   background: url("../images/hero-road.svg") center bottom / 1600px 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .55) 50%, transparent 92%);
-  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .55) 50%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 24%, rgba(0, 0, 0, .55) 58%, transparent 94%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 24%, rgba(0, 0, 0, .55) 58%, transparent 94%);
 }
 .hero > .container { position: relative; }
 
@@ -266,33 +266,6 @@ strong { font-weight: 650; }
 .db-tick { position: absolute; top: 6px; transform: translateX(-50%); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .db-axis-title { grid-column: 2; margin-right: 54px; text-align: center; font-size: 12.5px; color: var(--muted); }
 
-/* Scatter: accuracy vs latency */
-.sc-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
-.sc-panel { margin: 0; min-width: 0; }
-.sc-title { margin-bottom: 6px; font-family: var(--head); font-size: 15px; font-weight: 700; }
-.sc-title span { font-weight: 400; color: var(--muted); }
-.sc-plot { position: relative; height: 290px; }
-.sc-area { position: absolute; left: 50px; right: 20px; top: 8px; bottom: 48px; }
-.sc-grid-h { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
-.sc-grid-v { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
-.sc-axis-line { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #cfd4dc; }
-.sc-ytick, .sc-xtick { position: absolute; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sc-ytick { right: calc(100% + 8px); transform: translateY(-50%); }
-.sc-xtick { top: calc(100% + 6px); transform: translateX(-50%); }
-.sc-ytitle {
-  position: absolute; left: -2px; top: 8px; bottom: 48px; width: 16px; writing-mode: vertical-rl; transform: rotate(180deg);
-  text-align: center; font-size: 12px; color: var(--muted); white-space: nowrap;
-}
-.sc-xtitle { position: absolute; left: 50px; right: 20px; bottom: 2px; text-align: center; font-size: 12px; color: var(--muted); }
-.sc-pt { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: default; }
-.sc-pt::before {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px;
-  border-radius: 50%; background: var(--k); box-shadow: 0 0 0 2px #fff; transition: transform .12s ease;
-}
-.sc-pt:hover::before, .sc-pt:focus-visible::before { transform: scale(1.3); }
-.sc-lbl { position: absolute; font-size: 12px; line-height: 1.2; font-weight: 600; color: var(--muted); white-space: nowrap; pointer-events: none; }
-.sc-lbl.is-ours { color: var(--ink); font-weight: 700; }
-
 /* ---------- Tables ---------- */
 
 .table-card { margin-top: 22px; padding: 18px 18px 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
@@ -323,16 +296,6 @@ table.results sub.same { color: var(--muted); }
 table.compact { font-size: 13px; }
 table.compact thead th { background: #f1f3f7; color: var(--ink); }
 table.compact thead tr + tr th { background: #f1f3f7; }
-
-.tabs { margin-top: 24px; }
-.tablist { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 3px; background: #f1f2f6; border-radius: 999px; }
-.tablist button { padding: 8px 15px; border: 0; border-radius: 999px; background: none; cursor: pointer; font: 600 13.5px/1.2 var(--body); color: var(--muted); }
-.tablist button:hover { color: var(--ink); }
-.tablist button[aria-selected="true"] { background: #fff; color: var(--blue-dark); box-shadow: 0 1px 4px rgba(31, 36, 48, .12); }
-.tabpanel { margin-top: 16px; }
-.tabpanel[hidden] { display: none; }
-.tabpanel h4 { margin: 0 0 10px; font-family: var(--head); font-size: 15px; font-weight: 700; }
-.tabpanel .table-wrap + h4 { margin-top: 26px; }
 
 /* ---------- BibTeX ---------- */
 
@@ -373,7 +336,6 @@ table.compact thead tr + tr th { background: #f1f3f7; }
   .stat-value { font-size: 25px; }
   .feature-grid { grid-template-columns: 1fr; }
   .viz-card { padding: 16px 14px 12px; }
-  .sc-panels { grid-template-columns: 1fr; }
   .db { grid-template-columns: 124px minmax(0, 1fr); }
   .db-track, .db-axis, .db-axis-title { margin-right: 44px; }
   .db-label { font-size: 12.5px; padding-right: 8px; }

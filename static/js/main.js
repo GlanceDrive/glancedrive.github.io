@@ -262,150 +262,6 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* 2. Accuracy vs latency (scatter, two panels). Table 2, one H100.     */
-  /* ------------------------------------------------------------------ */
-
-  var SCATTER = [
-    { model: 'Alpamayo 1.5', note: '10B', domainY: [1.3, 1.9], ticksY: [1.4, 1.6, 1.8], points: [
-      { name: 'Alpamayo 1.5', ms: 1284, msSd: 113, ade: 1.784, sd: 0.209, speed: '1.00×', c: 'original', lbl: { dx: -13, dy: 0, end: true } },
-      { name: 'FlashDrive', ms: 271, msSd: 54, ade: 1.715, sd: 0.206, speed: '4.74×', c: 'flash', lbl: { dx: 13, dy: -9 } },
-      { name: 'FlashDrive (16-bit)', ms: 253, msSd: 39, ade: 1.700, sd: 0.196, speed: '5.07×', c: 'flash16', lbl: { dx: 13, dy: 12 } },
-      { name: 'GlanceDrive-static', ms: 166, msSd: 4, ade: 1.452, sd: 0.214, speed: '7.74×', c: 'static', ours: true, lbl: { dx: 11, dy: 17 } },
-      { name: 'GlanceDrive-dynamic', ms: 137, msSd: 27, ade: 1.458, sd: 0.217, speed: '9.34×', c: 'dynamic', ours: true, lbl: { dx: -9, dy: -19 } }
-    ] },
-    { model: 'Qwen-Drive-1.0', note: '', domainY: [0.85, 1.45], ticksY: [0.9, 1.1, 1.3], points: [
-      { name: 'Qwen-Drive-1.0', ms: 1414, msSd: 84, ade: 1.145, sd: 0.114, speed: '1.00×', c: 'original', lbl: { dx: 6, dy: -19, end: true } },
-      { name: 'GlanceDrive-static', ms: 254, msSd: 1, ade: 1.151, sd: 0.113, speed: '5.58×', c: 'static', ours: true, lbl: { dx: 11, dy: 17 } },
-      { name: 'GlanceDrive-dynamic', ms: 233, msSd: 45, ade: 1.160, sd: 0.109, speed: '6.06×', c: 'dynamic', ours: true, lbl: { dx: -9, dy: -19 } }
-    ] }
-  ];
-  var X_DOMAIN = [100, 2000], X_TICKS = [100, 200, 500, 1000, 2000];
-
-  function drawScatterPanel(p) {
-    var fig = el('figure', 'sc-panel');
-    var cap = el('figcaption', 'sc-title', p.model);
-    if (p.note) cap.appendChild(el('span', null, ' (' + p.note + ')'));
-    fig.appendChild(cap);
-
-    var plot = el('div', 'sc-plot'), area = el('div', 'sc-area');
-    var lx0 = Math.log10(X_DOMAIN[0]), lx1 = Math.log10(X_DOMAIN[1]);
-    function lx(v) { return (Math.log10(v) - lx0) / (lx1 - lx0) * 100; }
-    function ly(v) { return (1 - (v - p.domainY[0]) / (p.domainY[1] - p.domainY[0])) * 100; }
-
-    p.ticksY.forEach(function (t) {
-      var g = el('span', 'sc-grid-h'); g.style.top = ly(t) + '%'; area.appendChild(g);
-      var l = el('span', 'sc-ytick', t.toFixed(1)); l.style.top = ly(t) + '%'; area.appendChild(l);
-    });
-    X_TICKS.forEach(function (t) {
-      var g = el('span', 'sc-grid-v'); g.style.left = lx(t) + '%'; area.appendChild(g);
-      var l = el('span', 'sc-xtick', ms(t)); l.style.left = lx(t) + '%'; area.appendChild(l);
-    });
-    area.appendChild(el('span', 'sc-axis-line'));
-
-    p.points.forEach(function (pt) {
-      var b = el('button', 'sc-pt');
-      b.type = 'button';
-      b.style.left = lx(pt.ms) + '%';
-      b.style.top = ly(pt.ade) + '%';
-      b.style.setProperty('--k', C[pt.c]);
-      b.setAttribute('aria-label', pt.name + ' on ' + p.model + ': ' + ms(pt.ms) + ' ms per timestep (' + pt.speed + '), minADE1 ' + pt.ade.toFixed(3) + ' m');
-      bindTip(b, function () {
-        return { title: pt.name + (pt.name === p.model ? '' : ' · ' + p.model), rows: [
-          { key: C[pt.c], value: ms(pt.ms) + ' ms', label: '±' + pt.msSd + ' · ' + pt.speed + ' speed-up' },
-          { value: pt.ade.toFixed(3) + ' m', label: 'minADE₁ ±' + pt.sd.toFixed(3) }
-        ] };
-      });
-      area.appendChild(b);
-
-      var l = el('span', 'sc-lbl' + (pt.ours ? ' is-ours' : ''), pt.name);
-      l.setAttribute('aria-hidden', 'true');
-      l.dataset.x = lx(pt.ms); l.dataset.y = ly(pt.ade);
-      l.dataset.dx = pt.lbl.dx; l.dataset.dy = pt.lbl.dy; l.dataset.end = pt.lbl.end ? '1' : '';
-      if (pt.ours) l.dataset.first = '1';
-      area.appendChild(l);
-    });
-
-    plot.appendChild(area);
-    var yt = el('span', 'sc-ytitle', 'minADE₁ (m)'); yt.setAttribute('aria-hidden', 'true');
-    var xt = el('span', 'sc-xtitle', 'Latency per timestep (ms, log scale)'); xt.setAttribute('aria-hidden', 'true');
-    plot.append(yt, xt);
-    fig.appendChild(plot);
-    return fig;
-  }
-
-  function drawScatterTable(table) {
-    var thead = el('thead'), tr = el('tr');
-    ['Method', 'Latency (ms)', 'Speed-up', 'minADE₁ (m)'].forEach(function (h) { tr.appendChild(el('th', null, h)); });
-    thead.appendChild(tr);
-    var tbody = el('tbody');
-    SCATTER.forEach(function (p, pi) {
-      p.points.forEach(function (pt, i) {
-        var row = el('tr', (pt.ours ? 'ours' : '') + (pi > 0 && i === 0 ? ' block-start' : ''));
-        row.appendChild(el('td', null, pt.name === p.model ? pt.name : '+ ' + pt.name));
-        row.appendChild(el('td', null, ms(pt.ms) + ' ±' + pt.msSd));
-        row.appendChild(el('td', null, pt.speed));
-        row.appendChild(el('td', null, pt.ade.toFixed(3) + ' ±' + pt.sd.toFixed(3)));
-        tbody.appendChild(row);
-      });
-    });
-    table.append(thead, tbody, el('caption', null, 'PhysicalAI-AV, mean ± SD over three draws of 100 validation clips; latency per timestep on one H100 (Table 2).'));
-  }
-
-  // Place each point's name next to it: try the preferred spot, then the other sides, and keep
-  // the first spot that stays inside the plot and clears every dot and every label placed so far.
-  function placeScatterLabels(area) {
-    var W = area.clientWidth, H = area.clientHeight;
-    var labels = $$('.sc-lbl', area);
-    var dots = labels.map(function (l) {
-      var x = Number(l.dataset.x) / 100 * W, y = Number(l.dataset.y) / 100 * H;
-      return { l: x - 8, r: x + 8, t: y - 8, b: y + 8 };
-    });
-    var order = labels.slice().sort(function (a, b) { return (b.dataset.first ? 1 : 0) - (a.dataset.first ? 1 : 0); });
-    var placed = [];
-    function overlaps(a, b) { return a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b; }
-    order.forEach(function (l) {
-      var x = Number(l.dataset.x) / 100 * W, y = Number(l.dataset.y) / 100 * H;
-      var w = l.offsetWidth, h = l.offsetHeight;
-      var cands = [
-        { dx: Number(l.dataset.dx), dy: Number(l.dataset.dy), end: !!l.dataset.end },
-        { dx: 11, dy: 0 }, { dx: -11, dy: 0, end: true },
-        { dx: -9, dy: -19 }, { dx: 9, dy: -19, end: true }, { dx: -9, dy: 19 }, { dx: 9, dy: 19, end: true },
-        { dx: -w / 2, dy: -19 }, { dx: -w / 2, dy: 19 },
-        { dx: 9, dy: -34, end: true }, { dx: -9, dy: -34 }, { dx: -w / 2, dy: -34 },
-        { dx: 9, dy: 34, end: true }, { dx: -9, dy: 34 }, { dx: -w / 2, dy: 34 }
-      ];
-      var chosen = null;
-      for (var i = 0; i < cands.length && !chosen; i++) {
-        var c = cands[i];
-        var left = c.end ? x + c.dx - w : x + c.dx, top = y + c.dy - h / 2;
-        var r = { l: left, r: left + w, t: top, b: top + h };
-        var inside = r.l >= 0 && r.r <= W + 16 && r.t >= -6 && r.b <= H + 2;
-        var clear = !placed.concat(dots).some(function (o) { return overlaps(r, o); });
-        if (inside && clear) chosen = r;
-      }
-      if (!chosen) {
-        var c0 = cands[0], left0 = c0.end ? x + c0.dx - w : x + c0.dx;
-        chosen = { l: left0, r: left0 + w, t: y + c0.dy - h / 2, b: y + c0.dy + h / 2 };
-      }
-      l.style.left = chosen.l + 'px';
-      l.style.top = chosen.t + 'px';
-      placed.push(chosen);
-    });
-  }
-
-  function initScatter() {
-    var wrap = $('#sc-panels');
-    if (!wrap) return;
-    SCATTER.forEach(function (p) { wrap.appendChild(drawScatterPanel(p)); });
-    var place = function () { $$('.sc-area', wrap).forEach(placeScatterLabels); };
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    onResize(wrap, place);
-    var table = $('#sc-table');
-    if (table) drawScatterTable(table);
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Videos: each plays (muted) while it is on screen and pauses when it  */
   /* scrolls away. A video the reader paused stays paused. Readers who    */
   /* prefer reduced motion start every video themselves.                  */
@@ -432,36 +288,6 @@
       });
     }, { threshold: 0.35 });
     vids.forEach(function (v) { io.observe(v); });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Tabs                                                                 */
-  /* ------------------------------------------------------------------ */
-
-  function initTabs() {
-    $$('[data-tabs]').forEach(function (root) {
-      var tabs = $$('[role="tab"]', root);
-      function select(tab, focus) {
-        tabs.forEach(function (t) {
-          var on = t === tab;
-          t.setAttribute('aria-selected', String(on));
-          t.tabIndex = on ? 0 : -1;
-          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-        });
-        if (focus) tab.focus();
-      }
-      tabs.forEach(function (t, i) {
-        t.addEventListener('click', function () { select(t, false); });
-        t.addEventListener('keydown', function (e) {
-          var j = null;
-          if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
-          else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-          else if (e.key === 'Home') j = 0;
-          else if (e.key === 'End') j = tabs.length - 1;
-          if (j !== null) { e.preventDefault(); select(tabs[j], true); }
-        });
-      });
-    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -501,7 +327,5 @@
 
   initVideos();
   initRealtime();
-  initScatter();
-  initTabs();
   initCopy();
 })();
