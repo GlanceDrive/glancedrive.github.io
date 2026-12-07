@@ -27,7 +27,8 @@ static/pdf/GlanceDrive.pdf paper with supplementary material
 
 ## Common edits
 
-- **arXiv or code link**: add another `<a class="btn-pill" ...>` next to the Paper button in `index.html`.
+- **Code link**: the Code button is a "coming soon" placeholder (`<span class="btn-pill is-soon">` in `index.html`). When the repository is public, turn it into `<a class="btn-pill" href="https://github.com/...">`, keep the GitHub icon, and delete the `soon-tag` span.
+- **arXiv link**: add another `<a class="btn-pill" ...>` next to the Paper button in `index.html`.
 - **Author homepages**: wrap a name in the author list in `<a href="...">…</a>`.
 - **BibTeX**: update the entry in the `#bibtex` section once the paper has an arXiv ID or venue.
 - **Social preview**: `og:image` and `twitter:image` in `<head>` must be absolute URLs; they point to `https://glancedrive.github.io/`.

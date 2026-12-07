@@ -125,6 +125,16 @@ strong { font-weight: 650; }
 .ic-paper { color: #c0392b; }
 .ic-results { color: var(--blue); }
 .ic-bib { color: #b07d12; }
+.ic-code { color: #1f2328; }
+
+/* Code button before the repository is public: not a link, so no hover lift */
+.btn-pill.is-soon { cursor: default; padding-right: 7px; }
+.btn-pill.is-soon:hover { border-color: #d9dce4; box-shadow: 0 1px 3px rgba(31, 36, 48, .06); transform: none; }
+.soon-tag {
+  margin-left: 2px; padding: 6px 10px; border-radius: 999px;
+  background: var(--blue-soft); color: var(--blue-dark);
+  font: 700 11px/1 var(--body); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+}
 
 /* ---------- Teaser video ---------- */
 
