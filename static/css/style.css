@@ -123,6 +123,7 @@ strong { font-weight: 650; }
 .btn-pill:hover { text-decoration: none; border-color: #c3c8d4; box-shadow: 0 4px 12px rgba(31, 36, 48, .1); transform: translateY(-1px); }
 .btn-pill svg { width: 17px; height: 17px; flex: none; }
 .ic-paper { color: #c0392b; }
+.ic-arxiv { color: #b31b1b; }
 .ic-results { color: var(--blue); }
 .ic-bib { color: #b07d12; }
 .ic-code { color: #1f2328; }
